@@ -4,8 +4,8 @@ Reverse Polish Notation implementation.
 
 ## Example
 
-``` javascript
-var rpn = require('rpn');
+```javascript
+import { rpn } from 'rpn';
 
 rpn('3 4 +');
 // => 7
@@ -13,16 +13,16 @@ rpn('3 4 +');
 
 ## Installation
 
-``` bash
+```bash
 $ npm install rpn
 ```
 
 ## API
 
-``` javascript
-var rpn = require('rpn');
+```javascript
+import { rpn } from 'rpn';
 ```
 
-### rpn(expression)
+### `rpn(expression: string)`
 
 Evaluates the postfix `expression` and returns the result.
