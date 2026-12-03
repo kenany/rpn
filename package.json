@@ -1,39 +1,59 @@
 {
   "name": "rpn",
-  "version": "4.0.0",
+  "version": "0.0.0-semantic-release",
   "description": "Reverse Polish Notation implementation.",
   "keywords": [
     "math",
     "postfix"
   ],
-  "repository": "github:kenany/rpn",
   "license": "MIT",
   "author": "Kenan Yildirim <kenan@kenany.me> (https://kenany.me/)",
-  "engines": {
-    "node": "18 || >=20"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kenany/rpn.git"
   },
-  "main": "index.js",
+  "type": "commonjs",
+  "types": "dist/index.d.cts",
+  "main": "dist/index.cjs",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./*.mjs": {
+      "default": "./dist/*.mjs"
+    },
+    "./*.cjs": {
+      "default": "./dist/*.cjs"
+    },
+    "./*": {
+      "import": "./dist/*.mjs",
+      "require": "./dist/*.cjs"
+    }
+  },
   "files": [
-    "index.js",
+    "dist",
     "LICENSE.txt"
   ],
-  "directories": {
-    "test": "test"
+  "engines": {
+    "node": "^22.12.0 || 24 || >=26"
   },
   "scripts": {
-    "lint": "eslint *.js test/*.js",
-    "coverage": "nyc npm test",
-    "release": "semantic-release",
-    "test": "tape test/index.js"
+    "build": "tsdown && tsc --noEmit",
+    "lint": "biome check",
+    "test": "vitest run",
+    "publint": "publint --strict",
+    "prepare": "pnpm build"
   },
   "devDependencies": {
-    "@kenan/eslint-config": "11.1.18",
-    "@semantic-release/changelog": "7.0.0",
-    "@semantic-release/git": "11.0.1",
-    "conventional-changelog-conventionalcommits": "10.2.1",
-    "eslint": "8.57.1",
-    "nyc": "18.0.0",
-    "semantic-release": "25.0.9",
-    "tape": "5.11.0"
+    "@biomejs/biome": "2.6.9",
+    "@containerbase/semantic-release-pnpm": "1.4.4",
+    "@kenan/biome-config": "1.5.0",
+    "conventional-changelog-conventionalcommits": "9.3.1",
+    "publint": "0.3.25",
+    "semantic-release": "26.0.1",
+    "tsdown": "0.23.7",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   }
 }
